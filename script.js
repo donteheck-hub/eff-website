@@ -7579,7 +7579,51 @@ function effPictureOdds(standings, schedule) {
   return {odds, sos, remaining: remainingByTeam};
 }
 
-function effPictureRow(team, seed, cutoff, divisionNames, forecast) {
+// Conservative mathematical guarantees: ties in final records are treated
+// as unfavorable unless the season is complete and existing seed rules resolve them.
+function effPictureClinches(standings, forecast) {
+  const result = new Map();
+  const bounds = new Map(standings.map(t => {
+    const r = parseRecord(t.Rec);
+    return [normalizeTeamName(t.Team), {min: 2*r.wins+r.ties,
+      left: 12-r.wins-r.losses-r.ties}];
+  }));
+  if (standings.length !== 24 || [...bounds.values()].some(b => b.left < 0)) return result;
+  const complete = [...bounds.values()].every(b => b.left === 0);
+  if (!complete && !forecast) return result;
+  for (const conference of ['Atlantic','Pacific']) {
+    const teams = standings.filter(t => normalize(t.Conference) === normalize(conference));
+    const divisions = Object.values(DIVISION_CONFIG).filter(d => normalize(d.conference) === normalize(conference));
+    if (teams.length !== 12 || divisions.length !== 2) continue;
+    const seeds = complete ? buildConferencePlayoffSeeds(conference, standings) : [];
+    for (const t of teams) {
+      const key = normalizeTeamName(t.Team), b = bounds.get(key);
+      const division = getDivisionForTeam(t.Team);
+      if (!division) continue;
+      const rivals = teams.filter(o => o !== t);
+      const canCatch = o => {
+        const ob = bounds.get(normalizeTeamName(o.Team));
+        return ob.min + 2*ob.left >= b.min;
+      };
+      const own = rivals.filter(o => getDivisionForTeam(o.Team)?.name === division.name);
+      const other = rivals.filter(o => getDivisionForTeam(o.Team)?.name !== division.name);
+      const ownCount = own.filter(canCatch).length, otherCount = other.filter(canCatch).length;
+      const divisionClinched = complete ? seeds.slice(0,2).includes(t) : ownCount === 0;
+      // At worst, the other division reserves one berth even if none of its
+      // teams can catch this team. Own division winner is already counted.
+      const playoffClinched = complete ? seeds.includes(t) :
+        divisionClinched || ownCount + Math.max(1, otherCount) <= 6;
+      result.set(key, {division: divisionClinched, playoff: playoffClinched});
+    }
+  }
+  return result;
+}
+
+function effPictureClinchMarks(status) {
+  return `${status?.playoff ? '<span class="eff-clinch-check" title="Clinched playoff berth" aria-label="Clinched playoff berth">✓</span>' : ''}${status?.division ? '<span class="eff-clinch-star" title="Clinched division title" aria-label="Clinched division title">★</span>' : ''}`;
+}
+
+function effPictureRow(team, seed, cutoff, divisionNames, forecast, clinches) {
   const isDivisionLeader = divisionNames.has(normalizeTeamName(team.Team));
   const inside = seed <= 7;
   const cutoffPct = cutoff ? effPictureWinPct(cutoff) : 0;
@@ -7597,7 +7641,7 @@ function effPictureRow(team, seed, cutoff, divisionNames, forecast) {
   const extra = forecast ? `${remainingCount} left · Remaining SOS ${sos == null ? 'N/A' : `${sos}%`}` : 'Complete 12-game schedule needed for odds';
   return `<div class="eff-picture-row ${inside ? 'eff-picture-in' : 'eff-picture-out'}">
     <span class="eff-picture-seed">${inside ? seed : '—'}</span>
-    <span class="eff-picture-team">${logo ? `<img class="eff-picture-logo" src="${effPictureEscape(logo)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ''}<span class="eff-picture-team-copy"><strong>${effPictureEscape(team.Team)}</strong><small>${effPictureEscape(note)} · ${effPictureEscape(extra)}</small></span></span>
+    <span class="eff-picture-team">${logo ? `<img class="eff-picture-logo" src="${effPictureEscape(logo)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ''}<span class="eff-picture-team-copy"><strong>${effPictureEscape(team.Team)}${effPictureClinchMarks(clinches.get(key))}</strong><small>${effPictureEscape(note)} · ${effPictureEscape(extra)}</small></span></span>
     <span class="eff-picture-record">${effPictureEscape(team.Rec || '0-0')}</span>
     <span class="eff-picture-pd">${effPictureEscape(pdText(team.PD))} PD</span>
     <span class="eff-picture-odds" title="Estimated from 12,000 simulated full 12-game seasons, including team-strength uncertainty; not a clinching or elimination guarantee">${oddsLabel}<small>PLAYOFF ODDS</small></span>
@@ -7606,6 +7650,7 @@ function effPictureRow(team, seed, cutoff, divisionNames, forecast) {
 
 function renderEffPlayoffPicture(standings, atlantic, pacific, schedule) {
   const forecast = effPictureOdds(standings, schedule);
+  const clinches = effPictureClinches(standings, forecast);
   const root = document.getElementById("effPlayoffPicture");
   if (!root) return;
   if (!standings.length) {
@@ -7626,11 +7671,11 @@ function renderEffPlayoffPicture(standings, atlantic, pacific, schedule) {
     return `<section class="eff-picture-conference" aria-label="${name} playoff picture">
       <div class="eff-picture-conference-head"><h4>${name} Conference</h4><span>${seeds.length} projected seeds</span></div>
       <div class="eff-picture-group-label">CURRENT PLAYOFF SEEDS</div>
-      ${seeds.length ? seeds.map((team,i) => effPictureRow(team,i+1,cutoff,divisionNames,forecast)).join('') : '<p class="eff-picture-empty">No teams available.</p>'}
+      ${seeds.length ? seeds.map((team,i) => effPictureRow(team,i+1,cutoff,divisionNames,forecast,clinches)).join('') : '<p class="eff-picture-empty">No teams available.</p>'}
       <div class="eff-picture-group-label eff-picture-hunt">IN THE HUNT</div>
-      ${outsiders.length ? outsiders.map((team,i) => effPictureRow(team,i+8,cutoff,divisionNames,forecast)).join('') : '<p class="eff-picture-empty">No teams outside the current top seven.</p>'}
+      ${outsiders.length ? outsiders.map((team,i) => effPictureRow(team,i+8,cutoff,divisionNames,forecast,clinches)).join('') : '<p class="eff-picture-empty">No teams outside the current top seven.</p>'}
     </section>`;
-  }).join('');
+  }).join('') + `<div class="eff-clinch-key"><strong>PLAYOFF KEY</strong><span><span class="eff-clinch-check">✓</span> Clinched playoff berth</span><span><span class="eff-clinch-star">★</span> Clinched division title</span></div>`;
 }
 
 async function loadPlayoffs(forceRefresh = false) {

@@ -4221,3 +4221,10 @@ HISTORY BRACKET + AWARD LOGO TWEAKS
   outline-offset: 4px;
   border-radius: 3px;
 }
+
+/* Playoff clinching indicators */
+.eff-clinch-check,.eff-clinch-star{display:inline-block;margin-left:6px;font-weight:900;line-height:1}
+.eff-clinch-check{color:#66d38d}.eff-clinch-star{color:#f0cf55}
+.eff-clinch-key{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:14px 16px;border:1px solid var(--border);border-radius:8px;color:var(--soft);font-size:12px}
+.eff-clinch-key strong{font-size:10px;letter-spacing:1px;color:var(--text)}
+.eff-clinch-key .eff-clinch-check,.eff-clinch-key .eff-clinch-star{margin-left:0;margin-right:4px}
