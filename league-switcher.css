@@ -1,0 +1,192 @@
+/* EFF shared league selector. Keep the Main League and College League pages independent. */
+.topbar .league-switcher {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid rgba(124, 201, 255, .24);
+  border-radius: 10px;
+  background: rgba(5, 15, 32, .86);
+}
+.league-switcher a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 7px;
+  color: #b8c9dc;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.league-switcher a:hover {
+  color: #fff;
+  background: rgba(124, 201, 255, .12);
+}
+.league-switcher a[aria-current="page"] {
+  background: linear-gradient(135deg, #9fe3ff 0%, #4eaefc 45%, #2374ff 100%);
+  color: #03101f;
+  box-shadow: 0 3px 10px rgba(46, 160, 255, .22);
+}
+.league-switcher a:focus-visible {
+  outline: 2px solid #b9e6ff;
+  outline-offset: 2px;
+}
+.topbar .discord-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.topbar .desktop-nav {
+  min-width: 0;
+}
+.topbar .desktop-nav .nav-link {
+  white-space: nowrap;
+}
+
+/* The college page deliberately has no Main League navigation or data scripts. */
+.college-league {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #080f1e;
+  color: #f3f8ff;
+}
+.college-league .topbar {
+  background: rgba(4, 13, 31, .96);
+  border-bottom: 1px solid rgba(120, 195, 255, .22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+}
+.college-league .brand-copy span { color: #b9e6ff; }
+.college-league .discord-button {
+  margin-left: auto;
+  background: linear-gradient(135deg, #9fe3ff 0%, #4eaefc 45%, #2374ff 100%);
+  color: #03101f;
+}
+.college-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 48px 20px;
+  text-align: center;
+}
+.college-main h1 {
+  font-size: clamp(28px, 4.8vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  color: #f3f8ff;
+}
+
+/* Compact the desktop header before the navigation needs to collapse. */
+@media (min-width: 1321px) and (max-width: 1700px) {
+  .topbar { gap: 15px; padding: 0 20px; }
+  .topbar .brand { min-width: 0; flex: 0 0 auto; gap: 8px; }
+  .topbar .brand-logo { width: 45px; height: 45px; }
+  .topbar .brand-copy strong { font-size: 12px; }
+  .league-switcher a { padding: 0 9px; font-size: 12px; }
+  .topbar .desktop-nav { gap: 3px; }
+  .topbar .desktop-nav .nav-link { padding: 10px 8px; font-size: 13px; }
+  .topbar .discord-button { padding: 11px 12px; font-size: 13px; }
+}
+
+/* Use the existing hamburger logic on narrower screens. */
+@media (max-width: 1320px) {
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    overflow: visible !important;
+    gap: 12px;
+    padding: 10px 16px;
+  }
+  .topbar .brand { min-width: 0; flex: 1 1 auto; gap: 8px; }
+  .topbar .brand-copy { display: block; min-width: 0; }
+  .topbar .brand-copy strong {
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar .brand-logo { flex: 0 0 auto; width: 38px !important; height: 38px !important; }
+  .topbar .mobile-menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 44px;
+    margin-left: 0;
+    border: 1px solid rgba(124, 201, 255, .42);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #8bdbff, #277cff);
+    cursor: pointer;
+    z-index: 2;
+  }
+  .topbar .mobile-menu-toggle span {
+    width: 22px;
+    height: 2.5px;
+    display: block;
+    background: #06182e;
+    border-radius: 3px;
+    transition: transform .2s, opacity .2s;
+  }
+  .topbar .mobile-menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7.5px) rotate(45deg); }
+  .topbar .mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .topbar .mobile-menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7.5px) rotate(-45deg); }
+  .topbar .desktop-nav {
+    display: none !important;
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 10px;
+    right: 10px;
+    width: auto !important;
+    max-height: min(75vh, 620px);
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 5px;
+    padding: 12px !important;
+    background: #071427;
+    border: 1px solid rgba(124, 201, 255, .3);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .55);
+    z-index: 1100;
+  }
+  .topbar .desktop-nav.mobile-nav-open { display: flex !important; }
+  .topbar .desktop-nav .nav-link {
+    width: 100%;
+    text-align: left;
+    flex: none;
+    font-size: 15px !important;
+    padding: 13px 15px !important;
+    min-height: 44px;
+  }
+}
+
+/* A full-width second row keeps the switch and hamburger reachable on phones. */
+@media (max-width: 700px) {
+  .topbar {
+    flex-wrap: wrap !important;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .topbar .brand { order: 0; }
+  .topbar .mobile-menu-toggle { order: 1; margin-left: auto; }
+  .topbar .league-switcher { order: 3; flex: 0 0 100%; }
+  .league-switcher a { flex: 1 1 0; min-height: 40px; }
+  .topbar .discord-button { order: 2; }
+  .college-league .topbar .discord-button {
+    display: inline-flex !important;
+    font-size: 11px;
+    padding: 10px;
+  }
+}

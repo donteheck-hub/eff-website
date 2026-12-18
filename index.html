@@ -561,6 +561,7 @@
     .topbar .desktop-nav .nav-link.active { background:linear-gradient(100deg,#8bdbff,#287eff); color:#06172c; }
   }
 </style>
+  <link rel="stylesheet" href="league-switcher.css">
 </head>
 <body>
 
@@ -573,6 +574,11 @@
         <span>SEASON 4</span>
       </div>
     </div>
+
+    <nav class="league-switcher" aria-label="Choose a league">
+      <a href="./#home" data-go="home" aria-current="page">Main League</a>
+      <a href="college.html">College League</a>
+    </nav>
 
     <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="eff-main-nav" aria-expanded="false">
       <span></span><span></span><span></span>
