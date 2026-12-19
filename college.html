@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="league-switcher.css">
   <link rel="stylesheet" href="college.css">
+  <link rel="preload" as="image" href="assets/images/cff-season1-banner.webp">
+  <script src="college.js" defer></script>
 </head>
 <body class="college-league">
   <header class="topbar">
@@ -20,19 +22,163 @@
 
     <nav class="league-switcher" aria-label="Choose a league">
       <a href="./#home">Main League</a>
-      <a href="college.html" aria-current="page">College League</a>
+      <a href="college.html#home" aria-current="page">College League</a>
+    </nav>
+
+    <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="cff-main-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="desktop-nav" id="cff-main-nav" aria-label="College navigation">
+      <a class="nav-link active" href="#home" aria-current="page" data-page="home">Home</a>
+      <a class="nav-link" href="#standings" data-page="standings">Standings</a>
+      <a class="nav-link" href="#power-rankings" data-page="power-rankings">Power</a>
+      <a class="nav-link" href="#playoffs" data-page="playoffs">Playoffs</a>
+      <a class="nav-link" href="#teams" data-page="teams">Teams</a>
+      <a class="nav-link" href="#stats" data-page="stats">Stats</a>
+      <a class="nav-link" href="#schedule" data-page="schedule">Scores</a>
+      <a class="nav-link" href="#legacy" data-page="legacy">Legacy</a>
+      <a class="nav-link" href="#history" data-page="history">History</a>
+      <a class="nav-link" href="#rulebook" data-page="rulebook">Rulebook</a>
+      <a class="nav-link cff-mobile-discord" href="https://discord.gg/J5dh8Qffd" target="_blank" rel="noopener noreferrer">Join Discord</a>
     </nav>
 
     <a class="discord-button" href="https://discord.gg/J5dh8Qffd" target="_blank" rel="noopener noreferrer">Join Discord</a>
   </header>
 
   <main class="college-main" id="college-home">
-    <div class="college-banner">
-      <img src="assets/images/cff-season1-banner.webp" alt="College Football Federation — Season 1" width="1672" height="941" fetchpriority="high">
-    </div>
-    <section class="college-status" aria-labelledby="college-status-title">
-      <h1 id="college-status-title">Under Construction</h1>
+    <section class="page active-page" id="home" aria-labelledby="cff-home-title">
+      <section class="hero">
+        <img src="assets/logos/cff-logo.webp" alt="College Football Federation" class="hero-logo">
+        <div class="season-badge">SEASON 1</div>
+        <h1 id="cff-home-title">COLLEGE FOOTBALL <span>SEASON 1</span></h1>
+        <p>A new league. A new season. The beginning of college football.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#standings" data-go="standings">View Standings</a>
+          <a class="secondary-button" href="#teams" data-go="teams">View Teams</a>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <div><span>SEASON 1</span><h2>Award Watch</h2></div>
+          <p>Season 1 award races will appear here when college stats are connected.</p>
+        </div>
+        <div class="home-award-watch">
+          <div class="home-award-watch-top">
+            <h3 class="home-award-watch-title">AWARD WATCH</h3>
+            <select id="cffAwardPosition" class="home-award-select" aria-label="Choose award race">
+              <option value="mvp">MVP — Most Valuable Player</option>
+              <option value="opoty">OPOTY — Offensive Player of the Year</option>
+              <option value="dpoty">DPOTY — Defensive Player of the Year</option>
+              <option value="coty">COTY — Coach of the Year</option>
+            </select>
+          </div>
+          <div id="cffAwardWatchList" class="home-award-list" role="status">
+            <div class="home-dashboard-loading">MVP leaderboard — Under Construction.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <div><span>AROUND THE LEAGUE</span><h2>CFF Activity</h2></div>
+          <p>College game results and career achievements.</p>
+        </div>
+        <div class="home-activity-shell">
+          <div class="home-activity-head"><strong>LEAGUE FEED</strong><span>Scores + Achievements</span></div>
+          <div class="home-activity-feed"><div class="home-dashboard-loading">Under Construction</div></div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <div><span>CONFERENCES</span><h2>College Conferences</h2></div>
+          <p>Conference alignment and team information will appear here.</p>
+        </div>
+        <div class="cff-empty-panel">
+          <p>Under Construction</p>
+          <a class="secondary-button" href="#teams" data-go="teams">View Teams</a>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="standings" aria-labelledby="cff-standings-title" hidden>
+      <div class="page-container">
+        <div class="page-title">
+          <span>CFF SEASON 1</span><h2 id="cff-standings-title">Standings</h2>
+          <p>College teams' records and standings.</p>
+        </div>
+        <section class="standings-card cff-table-card">
+          <div class="standings-header"><div><span>SEASON 1</span><h3>League Standings</h3></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Rank</th><th>Team</th><th>Rec</th><th>PF</th><th>PA</th><th>PD</th><th>Streak</th></tr></thead>
+              <tbody><tr><td colspan="7" class="status-cell">Under Construction</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="page" id="power-rankings" aria-labelledby="cff-power-title" hidden>
+      <div class="page-container">
+        <div class="page-title"><span>CFF MEDIA RANKINGS</span><h2 id="cff-power-title">Power Rankings</h2><p>Weekly college team rankings.</p></div>
+        <div class="cff-empty-panel"><p>Under Construction</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="playoffs" aria-labelledby="cff-playoffs-title" hidden>
+      <div class="page-container">
+        <div class="page-title"><span>COLLEGE POSTSEASON</span><h2 id="cff-playoffs-title">Season 1 Playoffs</h2><p>College playoff bracket and qualification picture.</p></div>
+        <div class="cff-empty-panel"><p>Under Construction</p></div>
+        <div class="section-heading cff-subheading"><div><h2>Playoff Picture</h2></div></div>
+        <div class="cff-empty-panel"><p>Under Construction</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="teams" aria-labelledby="cff-teams-title" hidden>
+      <div class="page-container">
+        <div class="page-title"><span>CFF SEASON 1</span><h2 id="cff-teams-title">Teams</h2><p>College franchises and rosters.</p></div>
+        <div class="cff-empty-panel"><p>Under Construction</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="stats" aria-labelledby="cff-stats-title" hidden>
+      <div class="page-container">
+        <div class="page-title"><span>CFF SEASON 1</span><h2 id="cff-stats-title">Player Stats</h2><p>College player statistics and leaders.</p></div>
+        <div class="cff-empty-panel"><p>Under Construction</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="schedule" aria-labelledby="cff-schedule-title" hidden>
+      <div class="page-container">
+        <div class="page-title"><span>CFF SEASON 1</span><h2 id="cff-schedule-title">Season 1 Schedule</h2><p>College game schedule, scores and results.</p></div>
+        <div class="cff-empty-panel"><p>Under Construction</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="legacy" aria-labelledby="cff-legacy-title" hidden>
+      <div class="page-container">
+        <div class="page-title"><span>CFF LEGACY</span><h2 id="cff-legacy-title">Legacy</h2><p>College player achievements and career leaderboards.</p></div>
+        <div class="cff-empty-panel"><p>Under Construction</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="history" aria-labelledby="cff-history-title" hidden>
+      <div class="page-container">
+        <div class="page-title"><span>CFF HISTORY</span><h2 id="cff-history-title">History</h2><p>College season history and award winners.</p></div>
+        <div class="cff-empty-panel"><p>Under Construction</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="rulebook" aria-labelledby="cff-rulebook-title" hidden>
+      <div class="page-container">
+        <div class="page-title"><span>COLLEGE RULEBOOK</span><h2 id="cff-rulebook-title">Rulebook</h2><p>Official College League rules will be published here.</p></div>
+        <div class="cff-empty-panel"><p>Under Construction</p></div>
+      </div>
     </section>
   </main>
+  <footer>© <span id="cffCurrentYear"></span> College Football Federation</footer>
 </body>
 </html>

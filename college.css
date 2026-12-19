@@ -1,18 +1,32 @@
-/* College Football Federation: independent red-and-black Season 1 theme. */
+/* College Football Federation — independent Season 1 theme.
+   Shared layout comes from style.css and league-switcher.css. No Main League styles or data are changed. */
 body.college-league {
-  background: #090909;
-  color: #f6f5f5;
+  --bg: #090708;
+  --card: #120e10;
+  --card2: #1b1315;
+  --border: rgba(255, 96, 96, .19);
+  --text: #fff;
+  --soft: #c9c0c1;
+  --muted: #938487;
+  --gold: #f04a4d;
+  --gold2: #ff9898;
+  --cff-accent: #ff6165;
+  --cff-accent-light: #ffb3b5;
+  --cff-gradient: linear-gradient(135deg, #ff6164 0%, #dd252c 48%, #a8111b 100%);
+  --cff-panel: linear-gradient(180deg, #1b1215, #100c0e);
+  background: radial-gradient(ellipse at top, #210b10 0%, #0d080a 38%, #080708 90%);
+  color: var(--text);
 }
 .college-league .topbar {
-  background: #0b0a0b;
+  background: rgba(12, 9, 11, .97);
   border-bottom-color: rgba(255, 56, 56, .32);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .38);
 }
 .college-league .brand-logo {
   object-fit: cover;
   border-radius: 6px;
 }
-.college-league .brand-copy span { color: #ff8b8b; }
+.college-league .brand-copy span { color: var(--cff-accent-light); }
 .college-league .topbar .league-switcher {
   border-color: rgba(255, 83, 83, .28);
   background: #161112;
@@ -23,51 +37,228 @@ body.college-league {
   color: #fff;
 }
 .college-league .league-switcher a[aria-current="page"],
-.college-league .discord-button {
-  background: linear-gradient(135deg, #df272b, #a60913);
+.college-league .discord-button,
+.college-league .nav-link.active,
+.college-league .nav-link:hover,
+.college-league .primary-button,
+.college-league .season-badge {
+  background: var(--cff-gradient);
   color: #fff;
-  box-shadow: 0 3px 14px rgba(219, 24, 30, .2);
+  border-color: rgba(255, 154, 154, .5);
+  box-shadow: 0 8px 24px rgba(219, 24, 30, .19);
 }
-.college-league .league-switcher a:focus-visible,
-.college-league .discord-button:focus-visible {
+.college-league .nav-link {
+  display: inline-flex;
+  align-items: center;
+  color: #c9c0c1;
+  text-decoration: none;
+}
+.college-league .secondary-button {
+  background: rgba(18, 11, 13, .55);
+  border: 1px solid rgba(255, 125, 125, .4);
+  color: #fff;
+  text-decoration: none;
+}
+.college-league .primary-button { text-decoration: none; }
+.college-league .secondary-button:hover {
+  background: rgba(255, 75, 75, .14);
+  border-color: #ff7d7d;
+}
+.college-league :is(a, button, select):focus-visible {
   outline: 2px solid #ffabab;
   outline-offset: 3px;
 }
+.college-league .mobile-menu-toggle,
+.college-league .topbar .desktop-nav .cff-mobile-discord { display: none; }
 .college-league .college-main {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  display: block;
   flex: 1;
   padding: 0;
+  min-width: 0;
 }
-.college-league .college-banner {
-  width: 100%;
-  background: #080606;
-  border-bottom: 1px solid rgba(255, 45, 45, .25);
+.college-league .page[hidden] { display: none !important; }
+
+/* Same Main League homepage composition: full-width banner behind a centered
+   emblem, season badge, large heading and two navigation buttons. */
+.college-league .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 680px;
+  padding: 70px 24px;
+  background: #15090c;
+  border-bottom: 1px solid rgba(255, 94, 94, .27);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .34);
 }
-.college-league .college-banner img {
+.college-league .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(9, 5, 7, .69), rgba(15, 5, 8, .68) 50%, rgba(8, 6, 7, .84)),
+    url("assets/images/cff-season1-banner.webp") center center / cover no-repeat;
+  pointer-events: none;
+}
+.college-league .hero-logo {
   display: block;
-  width: min(100%, 1672px);
-  height: auto;
-  max-height: 70vh;
-  max-height: 70svh;
-  margin: 0 auto;
-  object-fit: contain;
+  width: 178px;
+  height: 150px;
+  object-fit: cover;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 10px 30px rgba(255, 36, 42, .26));
 }
-.college-league .college-status {
+.college-league .hero h1 {
+  color: #fff;
+  font-size: clamp(56px, 7.6vw, 106px);
+  line-height: .92;
+  text-shadow: 0 6px 36px rgba(0, 0, 0, .64);
+}
+.college-league .hero h1 span {
+  color: #fff;
+  -webkit-text-stroke: 0;
+}
+.college-league .hero p { color: #e0d4d6; }
+.college-league .hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.college-league .content-section {
+  background: var(--cff-panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .24);
+}
+.college-league .page-container {
+  min-height: 65vh;
+}
+.college-league :is(.section-heading, .page-title, .standings-header) span {
+  color: var(--cff-accent-light);
+}
+.college-league .section-heading h2,
+.college-league .page-title h2 {
+  color: #fff;
+}
+.college-league .home-award-watch,
+.college-league .home-activity-shell,
+.college-league .cff-empty-panel,
+.college-league .cff-table-card {
+  background: var(--cff-panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, .25);
+}
+.college-league .home-award-watch { padding: 24px; }
+.college-league .home-award-watch-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(255, 87, 87, .42);
+}
+.college-league .home-award-watch-title {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: .03em;
+  color: #fff;
+}
+.college-league .home-award-select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 11px 14px;
+  border: 1px solid rgba(255, 125, 125, .34);
+  border-radius: 10px;
+  background: #130d0f;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.college-league .home-award-list { display: grid; margin-top: 10px; }
+.college-league .home-dashboard-loading {
+  padding: 30px 12px;
+  color: var(--soft);
+  text-align: center;
+  font-weight: 700;
+}
+.college-league .home-activity-shell { overflow: hidden; }
+.college-league .home-activity-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.college-league .home-activity-head strong { color: #fff; letter-spacing: .08em; }
+.college-league .home-activity-head span { color: var(--cff-accent-light); font-size: .82rem; font-weight: 800; }
+.college-league .cff-empty-panel {
   display: grid;
-  flex: 1;
   place-items: center;
-  min-height: 150px;
+  align-content: center;
+  gap: 18px;
   padding: 32px 16px;
+  min-height: 155px;
+  color: var(--soft);
+  text-align: center;
+  font-weight: 700;
 }
-.college-league .college-status h1 {
-  font-size: clamp(24px, 3vw, 42px);
-  letter-spacing: -.025em;
-  line-height: 1.15;
-  color: #eee;
+.college-league .cff-table-card { overflow: hidden; }
+.college-league .cff-table-card th { color: var(--cff-accent-light); }
+.college-league .cff-table-card .status-cell { padding: 32px 12px; color: var(--soft); }
+.college-league .cff-subheading { margin: 42px 0 20px; }
+.college-league footer { border-top-color: var(--border); }
+
+@media (max-width: 1320px) {
+  .college-league .mobile-menu-toggle {
+    display: flex;
+    background: var(--cff-gradient);
+    border-color: rgba(255, 125, 125, .45);
+  }
+  .college-league .mobile-menu-toggle span { background: #fff; }
+  .college-league .topbar .desktop-nav {
+    background: #160d10;
+    border-color: rgba(255, 90, 90, .32);
+  }
+  .college-league .topbar .desktop-nav .nav-link {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 950px) {
+  .college-league .topbar .desktop-nav .cff-mobile-discord { display: inline-flex; }
+  .college-league .hero {
+    min-height: 520px;
+    padding: 48px 20px;
+  }
+  .college-league .hero h1 {
+    font-size: clamp(36px, 7.1vw, 66px);
+    letter-spacing: -2px;
+  }
+  .college-league .content-section,
+  .college-league .page-container { padding: 54px 20px; }
 }
 @media (max-width: 700px) {
-  .college-league .college-banner img { max-height: none; }
-  .college-league .college-status { min-height: 160px; }
+  .college-league .topbar .brand-copy strong { font-size: 11px; }
+  /* On mobile use the full second row for league switching; the shared
+     Discord invite remains available inside the menu. */
+  .college-league .topbar .discord-button { display: none !important; }
+  .college-league .hero {
+    min-height: 470px;
+    padding: 38px 16px;
+  }
+  .college-league .hero-logo { width: 120px; height: 110px; }
+  .college-league .hero h1 { font-size: clamp(34px, 8.2vw, 50px); letter-spacing: -1.8px; }
+  .college-league .hero p { font-size: .88rem; line-height: 1.45; }
+  .college-league .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 420px); gap: 10px; }
+  .college-league .hero-actions a { padding: 12px 8px; font-size: 13px; }
+  .college-league .content-section,
+  .college-league .page-container { padding: 36px 16px; width: calc(100% - 16px); margin-inline: auto; }
+  .college-league .section-heading { align-items: flex-start; gap: 10px; margin-bottom: 22px; }
+  .college-league .section-heading h2,
+  .college-league .page-title h2 { font-size: 30px; }
+  .college-league .home-award-watch { padding: 16px; }
+  .college-league .home-award-watch-title { font-size: 1.2rem; }
+  .college-league .home-award-select { width: 100%; font-size: 12px; }
 }
