@@ -1,0 +1,73 @@
+/* College Football Federation: independent red-and-black Season 1 theme. */
+body.college-league {
+  background: #090909;
+  color: #f6f5f5;
+}
+.college-league .topbar {
+  background: #0b0a0b;
+  border-bottom-color: rgba(255, 56, 56, .32);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
+}
+.college-league .brand-logo {
+  object-fit: cover;
+  border-radius: 6px;
+}
+.college-league .brand-copy span { color: #ff8b8b; }
+.college-league .topbar .league-switcher {
+  border-color: rgba(255, 83, 83, .28);
+  background: #161112;
+}
+.college-league .league-switcher a { color: #c9c2c2; }
+.college-league .league-switcher a:hover {
+  background: rgba(255, 75, 75, .12);
+  color: #fff;
+}
+.college-league .league-switcher a[aria-current="page"],
+.college-league .discord-button {
+  background: linear-gradient(135deg, #df272b, #a60913);
+  color: #fff;
+  box-shadow: 0 3px 14px rgba(219, 24, 30, .2);
+}
+.college-league .league-switcher a:focus-visible,
+.college-league .discord-button:focus-visible {
+  outline: 2px solid #ffabab;
+  outline-offset: 3px;
+}
+.college-league .college-main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  padding: 0;
+}
+.college-league .college-banner {
+  width: 100%;
+  background: #080606;
+  border-bottom: 1px solid rgba(255, 45, 45, .25);
+}
+.college-league .college-banner img {
+  display: block;
+  width: min(100%, 1672px);
+  height: auto;
+  max-height: 70vh;
+  max-height: 70svh;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.college-league .college-status {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 150px;
+  padding: 32px 16px;
+}
+.college-league .college-status h1 {
+  font-size: clamp(24px, 3vw, 42px);
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  color: #eee;
+}
+@media (max-width: 700px) {
+  .college-league .college-banner img { max-height: none; }
+  .college-league .college-status { min-height: 160px; }
+}
