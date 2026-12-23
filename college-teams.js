@@ -210,11 +210,54 @@
     return wrapper;
   }
 
+  function divisionLogo(division) {
+    const img = el('img');
+    img.src = 'assets/logos/' + division.id + '-division.png';
+    img.alt = '';
+    img.loading = 'lazy';
+    img.addEventListener('error', () => { img.hidden = true; });
+    return img;
+  }
+
+  function conferenceLogo(conference) {
+    const img = el('img');
+    img.src = 'assets/logos/' + conference + ' Conference.png';
+    img.alt = '';
+    img.loading = 'lazy';
+    img.addEventListener('error', () => { img.hidden = true; });
+    return img;
+  }
+
+  let previousTeamCard = null;
+  function openTeamDetail(team, division, card) {
+    previousTeamCard = card;
+    const panel = document.getElementById('cffTeamDetail');
+    const name = document.getElementById('cffTeamDetailName');
+    document.getElementById('cffTeamsHeading').hidden = true;
+    document.getElementById('cffTeams').hidden = true;
+    name.textContent = team.name;
+    document.getElementById('cffTeamDetailLogo').replaceChildren(logo(team, 'cff-detail-logo'));
+    document.getElementById('cffTeamDetailRecord').textContent = division.name + ' · ' + division.conference + ' Conference';
+    panel.hidden = false;
+    panel.classList.add('active');
+    window.scrollTo({top:0,behavior:'auto'});
+    name.focus({preventScroll:true});
+  }
+
+  function closeTeamDetail() {
+    const panel = document.getElementById('cffTeamDetail');
+    panel.hidden = true;
+    panel.classList.remove('active');
+    document.getElementById('cffTeamsHeading').hidden = false;
+    document.getElementById('cffTeams').hidden = false;
+    if (previousTeamCard) previousTeamCard.focus();
+  }
+
   function heading(conference) {
     const head = el('div', 'section-subtitle cff-conference-title');
     const copy = el('div');
-    copy.append(el('span', 'cff-conference-label', 'CFF SEASON 1'), el('h3', '', conference + ' Conference'));
-    head.append(copy);
+    copy.append(el('span', 'cff-conference-label', conference.toUpperCase()), el('h3', '', conference + ' Conference'));
+    head.append(conferenceLogo(conference), copy);
     return head;
   }
 
@@ -247,11 +290,15 @@
         const header = el('div', 'division-team-heading');
         const copy = el('div');
         copy.append(el('span', '', conference.toUpperCase()), el('h4', '', division.name));
-        header.append(copy);
+        header.append(divisionLogo(division), copy);
         grid.append(header);
         for (const team of division.teams) {
-          const card = el('article', 'team-card cff-team-card');
-          card.append(logo(team, 'cff-team-logo'), el('h4', '', team.name), el('div', 'team-meta', division.name));
+          const card = el('button', 'team-card team-card-button cff-team-card');
+          card.type = 'button';
+          card.append(logo(team, 'cff-team-logo'), el('h4', '', team.name),
+            el('div', 'team-meta', division.name), el('div', 'team-record', '—'),
+            el('div', 'team-view-link', 'View Roster & Schedule →'));
+          card.addEventListener('click', () => openTeamDetail(team, division, card));
           grid.append(card);
         }
       }
@@ -269,7 +316,7 @@
       const header = el('div', 'standings-header');
       const copy = el('div');
       copy.append(el('span', '', 'CFF SEASON 1'), el('h3', '', conference + ' Conference'));
-      header.append(copy);
+      header.append(conferenceLogo(conference), copy);
       const wrap = el('div', 'table-wrap');
       const table = el('table');
       table.setAttribute('aria-label', conference + ' Conference standings');
@@ -287,7 +334,9 @@
         const divisionCell = el('td');
         divisionCell.colSpan = headers.length;
         const divisionHead = el('div', 'division-standings-heading');
-        divisionHead.append(el('strong', '', group.name));
+        const divisionCopy = el('div');
+        divisionCopy.append(el('span', '', conference.toUpperCase()), el('strong', '', group.name));
+        divisionHead.append(divisionLogo(group), divisionCopy);
         divisionCell.append(divisionHead);
         divisionRow.append(divisionCell);
         tbody.append(divisionRow);
@@ -311,7 +360,71 @@
     }
   }
 
+  function renderPowerRankings() {
+    const container = document.getElementById('cffPowerRankings');
+    // Alphabetical display order is not a ranking. No team is seeded.
+    const teams = divisions.flatMap(division => division.teams.map(team => ({team, division})))
+      .sort((a,b) => a.team.name.localeCompare(b.team.name));
+    for (const {team, division} of teams) {
+      const row = el('article', 'power-ranking-row');
+      const rank = el('div', 'power-rank', '—');
+      rank.title = 'Not ranked';
+      const movement = el('div', 'power-rank-movement', '—');
+      const teamCell = el('div', 'power-team');
+      const copy = el('div', 'power-team-copy');
+      copy.append(el('strong', '', team.name), el('span', '', division.name));
+      teamCell.append(logo(team, 'cff-power-logo'), copy);
+      const record = el('div', 'power-record', '—');
+      const form = el('div', 'power-form');
+      form.append(el('span', 'none', '—'));
+      const pd = el('div', 'power-pd', '—');
+      const score = el('div', 'power-score-wrap');
+      score.append(el('div', 'power-score', '—'), el('div', 'power-reason', 'Awaiting college results'));
+      row.append(rank,movement,teamCell,record,form,pd,score);
+      container.append(row);
+    }
+  }
+
+  function renderPlayoffPicture() {
+    const root = document.getElementById('cffPlayoffPicture');
+    for (const conference of conferences) {
+      const panel = el('section', 'eff-picture-conference');
+      panel.setAttribute('aria-label', conference + ' playoff picture');
+      const heading = el('div', 'eff-picture-conference-head');
+      heading.append(el('h4', '', conference + ' Conference'), el('span', '', 'Seeds pending'));
+      panel.append(heading, el('div','eff-picture-group-label','CURRENT PLAYOFF SEEDS'),
+        el('p','eff-picture-empty','No college seeds calculated.'),
+        el('div','eff-picture-group-label eff-picture-hunt','UNRANKED TEAMS'));
+      for (const {team} of getDivisions(conference).flatMap(division => division.teams.map(team => ({team})))) {
+        const row = el('div', 'eff-picture-row');
+        const teamCell = el('span','eff-picture-team');
+        const teamCopy = el('span','eff-picture-team-copy');
+        teamCopy.append(el('strong','',team.name), el('small','','Awaiting college results'));
+        teamCell.append(logo(team, 'cff-picture-logo'), teamCopy);
+        const odds = el('span','eff-picture-odds','—');
+        odds.append(el('small','','PLAYOFF ODDS'));
+        row.append(el('span','eff-picture-seed','—'),teamCell,el('span','eff-picture-record','—'),el('span','eff-picture-pd','— PD'),odds);
+        panel.append(row);
+      }
+      root.append(panel);
+    }
+    const key=el('div','eff-clinch-key');
+    key.append(el('strong','','PLAYOFF KEY'));
+    for (const [symbol,style,label] of [['✓','eff-clinch-check','Clinched playoff berth'],['★','eff-clinch-star','Clinched division title']]) {
+      const item=el('span');
+      item.append(el('span',style,symbol),document.createTextNode(' ' + label));
+      key.append(item);
+    }
+    root.append(key);
+  }
+
+  document.getElementById('cffTeamBack').addEventListener('click', closeTeamDetail);
+  document.querySelector('#cff-main-nav [data-page="teams"]').addEventListener('click', () => {
+    if (!document.getElementById('cffTeamDetail').hidden) closeTeamDetail();
+  });
   renderHome();
   renderTeams();
   renderStandings();
+  renderPowerRankings();
+  renderPlayoffPicture();
 })();

@@ -10,6 +10,7 @@
   <link rel="preload" as="image" href="assets/images/cff-season1-banner.webp">
   <script src="college.js" defer></script>
   <script src="college-teams.js" defer></script>
+  <script src="college-pages.js" defer></script>
 </head>
 <body class="college-league">
   <header class="topbar">
@@ -49,11 +50,9 @@
 
   <main class="college-main" id="college-home">
     <section class="page active-page" id="home" aria-labelledby="cff-home-title">
-      <section class="hero">
-        <img src="assets/logos/cff-logo.webp" alt="College Football Federation" class="hero-logo">
-        <div class="season-badge">SEASON 1</div>
+      <section class="hero cff-banner-hero">
         <h1 id="cff-home-title" class="cff-visually-hidden">College Football Federation — Season 1</h1>
-        <p>A new league. A new season. The beginning of college football.</p>
+        <img class="cff-banner-art" src="assets/images/cff-season1-banner.webp" width="1672" height="941" alt="College Football Federation Season 1 banner" fetchpriority="high">
         <div class="hero-actions">
           <a class="primary-button" href="#standings" data-go="standings">View Standings</a>
           <a class="secondary-button" href="#teams" data-go="teams">View Teams</a>
@@ -111,40 +110,132 @@
       </div>
     </section>
 
-    <section class="page" id="power-rankings" aria-labelledby="cff-power-title" hidden>
-      <div class="page-container">
-        <div class="page-title"><span>CFF MEDIA RANKINGS</span><h2 id="cff-power-title">Power Rankings</h2><p>Weekly college team rankings.</p></div>
-        <div class="cff-empty-panel"><p>Under Construction</p></div>
+    <section class="page power-rankings-page" id="power-rankings" aria-labelledby="cff-power-title" hidden>
+      <div class="page-container power-rankings-container">
+        <div class="page-title power-rankings-title">
+          <span>CFF MEDIA RANKINGS</span><h2 id="cff-power-title">Power Rankings</h2>
+          <p>College team rankings will appear after Season 1 results are connected.</p>
+        </div>
+        <div class="power-rankings-key">
+          <span><b>Record</b> 55%</span>
+          <span><b>Point Differential</b> 25%</span>
+          <span><b>Recent Form</b> 20%</span>
+          <span class="power-rankings-note">Main League layout preview — college rankings are not calculated yet.</span>
+        </div>
+        <div class="power-rankings-list" id="cffPowerRankings"></div>
       </div>
     </section>
 
-    <section class="page" id="playoffs" aria-labelledby="cff-playoffs-title" hidden>
-      <div class="page-container">
-        <div class="page-title"><span>COLLEGE POSTSEASON</span><h2 id="cff-playoffs-title">Season 1 Playoffs</h2><p>College playoff bracket and qualification picture.</p></div>
-        <div class="cff-empty-panel"><p>Under Construction</p></div>
-        <div class="section-heading cff-subheading"><div><h2>Playoff Picture</h2></div></div>
-        <div class="cff-empty-panel"><p>Under Construction</p></div>
+    <section class="page playoffs-page" id="playoffs" aria-labelledby="cff-playoffs-title" hidden>
+      <div class="page-container playoffs-container">
+        <div class="playoffs-hero-row">
+          <div class="page-title playoffs-title-block">
+            <span>COLLEGE POSTSEASON</span><h2 id="cff-playoffs-title">Season 1 Playoffs</h2>
+            <p>Bracket format preview. College playoff seeds and qualification rules are not connected yet.</p>
+          </div>
+          <button class="playoff-refresh-button" type="button" disabled title="College playoff data is not connected">↻ Refresh Bracket</button>
+        </div>
+        <div class="playoff-key" aria-label="Bracket layout key">
+          <span><b>1</b> First-round bye</span><span><b>2 vs 7</b> Wild Card</span>
+          <span><b>3 vs 6</b> Wild Card</span><span><b>4 vs 5</b> Wild Card</span>
+        </div>
+        <div class="eff-picture-divider"><span>PLAYOFF BRACKET PREVIEW</span></div>
+        <div class="live-playoff-bracket" id="cffPlayoffBracket" aria-label="College playoff bracket preview" tabindex="0"></div>
+        <div class="eff-picture-heading">
+          <div><span class="eff-picture-eyebrow">COLLEGE CHAMPIONSHIP</span><h3>Live Playoff Picture</h3>
+          <p>Seeds, record, point differential and playoff odds will appear here when the college schedule and standings are available.</p></div>
+          <span class="eff-picture-live">AWAITING COLLEGE RESULTS</span>
+        </div>
+        <div class="eff-picture-grid" id="cffPlayoffPicture"></div>
       </div>
     </section>
 
     <section class="page" id="teams" aria-labelledby="cff-teams-title" hidden>
       <div class="page-container">
-        <div class="page-title"><span>CFF SEASON 1</span><h2 id="cff-teams-title">Teams</h2><p>24 college teams grouped into four divisions. Rosters and schedules will be added separately.</p></div>
+        <div class="page-title" id="cffTeamsHeading">
+          <span>CFF SEASON 1</span><h2 id="cff-teams-title">Teams</h2>
+          <p>Season 1 teams grouped into four divisions with 6 teams per division.</p>
+        </div>
         <div id="cffTeams"></div>
+        <section class="team-detail-panel" id="cffTeamDetail" aria-label="College team details" hidden>
+          <button class="team-detail-back" id="cffTeamBack" type="button">← Back to Teams</button>
+          <div class="team-detail-hero">
+            <div id="cffTeamDetailLogo"></div>
+            <div><span class="team-detail-kicker">TEAM PAGE · CFF SEASON 1</span>
+              <h2 id="cffTeamDetailName" tabindex="-1"></h2><p id="cffTeamDetailRecord"></p></div>
+          </div>
+          <div class="team-detail-snapshot">
+            <div class="team-snapshot-stat"><span>RECORD</span><strong>—</strong></div>
+            <div class="team-snapshot-stat"><span>CONF RANK</span><strong>—</strong></div>
+            <div class="team-snapshot-stat"><span>DIV RANK</span><strong>—</strong></div>
+            <div class="team-snapshot-stat"><span>POINT DIFF</span><strong>—</strong></div>
+            <div class="team-snapshot-stat"><span>PF / PA</span><strong>—</strong></div>
+          </div>
+          <div class="team-detail-feature-grid">
+            <section class="team-detail-card"><div class="team-detail-card-title"><span>LEADERS</span><h3>Team Leaders</h3></div>
+              <div class="team-leaders-list"><p class="cff-panel-message">College team leaders are not available yet.</p></div>
+            </section>
+          </div>
+          <div class="team-detail-grid">
+            <section class="team-detail-card"><div class="team-detail-card-title"><span>ROSTER</span><h3>Current Roster</h3></div>
+              <div class="roster-list"><p class="cff-panel-message">College roster is not connected.</p></div>
+            </section>
+            <section class="team-detail-card"><div class="team-detail-card-title"><span>SEASON</span><h3>Schedule</h3></div>
+              <div class="team-season-schedule"><p class="cff-panel-message">College schedule is not connected.</p></div>
+            </section>
+          </div>
+        </section>
       </div>
     </section>
 
-    <section class="page" id="stats" aria-labelledby="cff-stats-title" hidden>
-      <div class="page-container">
-        <div class="page-title"><span>CFF SEASON 1</span><h2 id="cff-stats-title">Player Stats</h2><p>College player statistics and leaders.</p></div>
-        <div class="cff-empty-panel"><p>Under Construction</p></div>
+    <section class="page stats-page" id="stats" aria-labelledby="cff-stats-title" hidden>
+      <div class="stats-shell">
+        <div class="stats-page-heading stats-heading-row">
+          <div><div class="stats-season-label" id="cffStatsSeasonLabel">CFF SEASON 1</div><h2 id="cff-stats-title">PLAYER STATS</h2></div>
+          <div class="stats-mode-controls">
+            <button class="stats-mode-btn active" id="cffSeasonStats" type="button" aria-pressed="true">Season</button>
+            <button class="stats-mode-btn" id="cffAllTimeStats" type="button" aria-pressed="false">All Time</button>
+            <button class="stats-refresh-btn" type="button" disabled title="College stats are not connected">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="stats-tools-row">
+          <div class="player-search"><span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="cffPlayerSearch" type="text" placeholder="Search players..." aria-label="Search players" autocomplete="off">
+          </div>
+        </div>
+        <div class="stats-position-tabs" id="cffStatsTabs" aria-label="Stat positions"></div>
+        <div class="stats-table-card">
+          <div class="stats-table-wrap">
+            <table class="website-stats-table">
+              <thead id="cffStatsTableHead"></thead>
+              <tbody id="cffStatsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="page" id="schedule" aria-labelledby="cff-schedule-title" hidden>
       <div class="page-container">
-        <div class="page-title"><span>CFF SEASON 1</span><h2 id="cff-schedule-title">Season 1 Schedule</h2><p>College game schedule, scores and results.</p></div>
-        <div class="cff-empty-panel"><p>Under Construction</p></div>
+        <div class="page-title scores-heading">
+          <div><span>CFF SEASON 1</span><h2 id="cff-schedule-title">Season 1 Schedule</h2>
+            <p>The College League schedule and scores will appear here once its schedule is connected.</p></div>
+          <div class="week-picker-wrap">
+            <label for="cffWeekSelect">Week</label>
+            <select id="cffWeekSelect" disabled><option value="">No weeks available</option></select>
+          </div>
+        </div>
+        <div class="score-week-title">Schedule preview</div>
+        <div class="schedule-grid" id="cffScheduleGrid">
+          <article class="game-card cff-game-preview" aria-label="Example of the empty score card layout">
+            <div class="game-topline"><span>Week —</span><span>Schedule not connected</span></div>
+            <div class="matchup">
+              <div class="game-team"><span class="cff-game-logo-placeholder" aria-hidden="true"></span><strong>Away Team</strong><span class="score">—</span></div>
+              <div class="vs">VS</div>
+              <div class="game-team"><span class="cff-game-logo-placeholder" aria-hidden="true"></span><strong>Home Team</strong><span class="score">—</span></div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
