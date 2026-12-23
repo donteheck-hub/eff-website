@@ -553,3 +553,51 @@ body.college-league {
   .college-league .team-snapshot-stat {padding:12px;}
   .college-league .cff-picture-logo {width:27px;height:27px;flex-basis:27px;}
 }
+
+/* College rulebook — Main League document layout, with the CFF palette. */
+.college-league .rulebook-page {
+  background: var(--bg) !important;
+}
+.college-league .eff-rulebook-header > span,
+.college-league .penalty-card-top span,
+.college-league .rulebook-dash-list li::before {
+  color: var(--cff-accent-light);
+}
+.college-league .eff-rulebook-header p,
+.college-league .rulebook-long-section > p,
+.college-league .penalty-card p,
+.college-league .rulebook-dash-list li {
+  color: var(--soft);
+}
+.college-league .rulebook-long-heading div {
+  background: var(--border);
+}
+.college-league .penalty-card {
+  background: var(--cff-panel);
+  border-color: var(--border);
+}
+.college-league .formation-grid figure,
+.college-league .auto-punt-rule-figure img {
+  border-color: var(--border);
+}
+.college-league .formation-grid figcaption {
+  color: var(--cff-accent-light);
+}
+.college-league .formation-grid img {
+  object-fit: contain;
+  aspect-ratio: auto;
+}
+@media (max-width: 700px) {
+  .college-league .eff-rulebook-shell {
+    width: calc(100% - 28px);
+    padding: 28px 0 55px;
+  }
+  .college-league .eff-rulebook-header { margin-bottom: 32px; }
+  .college-league .eff-rulebook-header h2 { font-size: 34px; }
+  .college-league .rulebook-long-section { margin-top: 34px; }
+  .college-league .rulebook-long-heading { gap: 12px; }
+  .college-league .rulebook-long-heading h3 { font-size: 22px; }
+  .college-league .penalty-card { padding: 16px; }
+  .college-league .penalty-card-top { gap: 8px; }
+  .college-league .formation-grid img { width: 100% !important; }
+}

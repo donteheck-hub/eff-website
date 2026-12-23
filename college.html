@@ -39,7 +39,7 @@
       <a class="nav-link" href="#teams" data-page="teams">Teams</a>
       <a class="nav-link" href="#stats" data-page="stats">Stats</a>
       <a class="nav-link" href="#schedule" data-page="schedule">Scores</a>
-      <a class="nav-link" href="#legacy" data-page="legacy">Legacy</a>
+
       <a class="nav-link" href="#history" data-page="history">History</a>
       <a class="nav-link" href="#rulebook" data-page="rulebook">Rulebook</a>
       <a class="nav-link cff-mobile-discord" href="https://discord.gg/J5dh8Qffd" target="_blank" rel="noopener noreferrer">Join Discord</a>
@@ -239,13 +239,6 @@
       </div>
     </section>
 
-    <section class="page" id="legacy" aria-labelledby="cff-legacy-title" hidden>
-      <div class="page-container">
-        <div class="page-title"><span>CFF LEGACY</span><h2 id="cff-legacy-title">Legacy</h2><p>College player achievements and career leaderboards.</p></div>
-        <div class="cff-empty-panel"><p>Under Construction</p></div>
-      </div>
-    </section>
-
     <section class="page" id="history" aria-labelledby="cff-history-title" hidden>
       <div class="page-container">
         <div class="page-title"><span>CFF HISTORY</span><h2 id="cff-history-title">History</h2><p>College season history and award winners.</p></div>
@@ -253,10 +246,276 @@
       </div>
     </section>
 
-    <section class="page" id="rulebook" aria-labelledby="cff-rulebook-title" hidden>
-      <div class="page-container">
-        <div class="page-title"><span>COLLEGE RULEBOOK</span><h2 id="cff-rulebook-title">Rulebook</h2><p>Official College League rules will be published here.</p></div>
-        <div class="cff-empty-panel"><p>Under Construction</p></div>
+    <section class="page rulebook-page" id="rulebook" aria-labelledby="cff-rulebook-title" hidden>
+      <div class="eff-rulebook-shell">
+
+        <header class="eff-rulebook-header">
+          <span>LEAGUE OPERATIONS</span>
+          <h2 id="cff-rulebook-title">CFF Rulebook</h2>
+          <p>
+            Everything you need to run and play an official CFF game,
+            from start-of-game procedure through penalties, special teams,
+            fumbles, overtime, and league operations.
+          </p>
+        </header>
+
+        <section class="rulebook-long-section">
+          <div class="rulebook-long-heading">
+            <h3>Start of Game</h3><div></div>
+          </div>
+          <p><strong>Force start</strong> is 15 minutes after the scheduled game time.</p>
+          <ul class="rulebook-dash-list">
+            <li>If neither team has 6 players, the game results in a <strong>double FFL.</strong></li>
+            <li>If one team has 6 players and the other has fewer than 6, a <strong>5 minute extension</strong> may be granted — but only if the team with 6 players agrees to it.</li>
+            <li>The maximum number of players allowed in game is <strong>8 players.</strong></li>
+          </ul>
+        </section>
+
+        <section class="rulebook-long-section">
+          <div class="rulebook-long-heading">
+            <h3>Penalties</h3><div></div>
+          </div>
+
+          <p>Both head coaches are responsible for obeying the rulebook and going by the referees call.</p>
+
+          <div class="penalty-card-list">
+            <article class="penalty-card">
+              <div class="penalty-card-top"><h4>Illegal Formation (IF)</h4><span>5 Yds</span></div>
+              <ul class="rulebook-dash-list">
+                <li>In either formation, <strong>no receiver</strong> may line up in or on the hashes.</li>
+                <li>There are <strong>no running backs</strong> — a handoff to a wide receiver will result in an illegal formation.</li>
+              </ul>
+              <p>Formation-specific requirements are detailed in the section below.</p>
+            </article>
+
+            <article class="penalty-card">
+              <div class="penalty-card-top"><h4>Offensive Formation · 1C 2TE</h4><span>Season 1</span></div>
+              <p>The approved offensive formation uses <strong>1 Center</strong> and <strong>2 Tight Ends</strong>.</p>
+              <div class="formation-grid">
+                <figure style="grid-column: 1 / -1; margin: 0; text-align: center;">
+                  <img src="assets/rulebook/season4-1c-2te.png" alt="1 Center 2 Tight End formation" style="width:min(820px,82%); max-width:100%; height:auto; display:block; margin:0 auto; border-radius:10px;">
+                  <figcaption>1C · 2TE FORMATION</figcaption>
+                </figure>
+                <div style="grid-column:1 / -1; margin-top:18px; padding:18px 20px; border:1px solid rgba(255,255,255,0.10); border-radius:12px; background:rgba(255,255,255,0.02);">
+                  <div style="margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.10);">
+                    <p style="margin:0;"><strong>Force Eligibility:</strong> If you are forcing a team and decide to remove a player, you must announce the change using the <strong>:H command</strong> so the opposing team knows you are now eligible to run the ball.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="penalty-card">
+              <div class="penalty-card-top"><h4>Offensive Formation · 2C 1 TE</h4><span>Season 1</span></div>
+              <p>The alternate offensive formation uses <strong>2 Centers</strong> and <strong>1 Tight End</strong>.</p>
+              <div class="formation-grid">
+                <figure style="grid-column:1 / -1; margin:0; text-align:center;">
+                  <img src="assets/rulebook/season4-2c-1te.png" alt="Offensive formation showing two Centers, one Tight End and a Quarterback" style="width:min(820px,82%); max-width:100%; height:auto; display:block; margin:0 auto; border-radius:10px;">
+                  <figcaption>2C · 1 TE FORMATION</figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <article class="penalty-card">
+              <div class="penalty-card-top"><h4>Improper Block (IB)</h4><span>5 Yds</span></div>
+              <p>Called when a tight end, in either formation, blocks more than <strong>5 yards</strong> behind the line of scrimmage.</p>
+            </article>
+
+            <article class="penalty-card">
+              <div class="penalty-card-top"><h4>Lag Sack (LS)</h4><span>+5 Yds &amp; 1st down</span></div>
+              <p>Called when a defensive player lags and sacks the quarterback.</p>
+              <ul class="rulebook-dash-list">
+                <li>Determined by how far the defensive end is from the quarterback — for example, if the DE falls well before or after the QB, or if no DE falls but the QB is still sacked.</li>
+                <li>The offending player must also be given a <strong>lag warning.</strong></li>
+              </ul>
+            </article>
+
+            <article class="penalty-card">
+              <div class="penalty-card-top"><h4>Too Many Blockers (TMB)</h4><span>5 Yds &amp; loss of down</span></div>
+              <p>Called when a wide receiver intentionally blocks a defender:</p>
+              <ul class="rulebook-dash-list">
+                <li>A wr intentionally moves toward the DE to block them (forward or backward).</li>
+                <li>A line-of-scrimmage wr lines up in front of the DE and blocks forward or backward (does not apply to DBs).</li>
+                <li>A wr stays on the los blocking backwards — this is <strong>not</strong> considered an off-jam and will be TMB (if the wr is simply held, it does not count).</li>
+                <li>A wr blocks forward against the defender first. If they block each other at the same time, it is not considered TMB.</li>
+              </ul>
+              <p>It is <strong>not</strong> TMB if the wr blocks backwards. TMB can only be called if the quarterback <strong>throws</strong> the ball after the block — the flag will not count if the QB runs the ball.</p>
+            </article>
+
+            <article class="penalty-card">
+              <div class="penalty-card-top"><h4>Grounding (GR)</h4><span>15 Yds &amp; loss of down</span></div>
+              <p>This flag is mostly a judgment call — if a receiver isn't within about 15 yards of the ball, it will be considered grounding, unless the wr and QB clearly had a miscommunication or the wr cut away.</p>
+              <ul class="rulebook-dash-list">
+                <li>If the line of scrimmage is within 20 yards of the endzone, the QB may throw it out of bounds at the back endzone. The QB must be within the hashes — once they step out, the flag is valid.</li>
+                <li>If unsure, the referee may pause for a challenge review and neither team will be penalized due to the review.</li>
+              </ul>
+            </article>
+
+            <article class="penalty-card">
+              <div class="penalty-card-top"><h4>Center Rollout (CR)</h4><span>5 Yds &amp; loss of down</span></div>
+              <p>Called when a center rolls out past the line of scrimmage, regardless of formation, before the ball is thrown.</p>
+              <ul class="rulebook-dash-list">
+                <li>Passes to the center will be considered grounding.</li>
+                <li>Applies if the center passes the los in an attempt to block (does not count on runs).</li>
+              </ul>
+            </article>
+
+            <article class="penalty-card">
+              <div class="penalty-card-top"><h4>Too Many Men (TMM)</h4><span>±5 Yds</span></div>
+              <p>Called when either team has 9 players on the field after the hike.</p>
+              <ul class="rulebook-dash-list">
+                <li>Offense has 9 → <strong>-5 yards</strong></li>
+                <li>Defense has 9 → <strong>+5 yards</strong></li>
+              </ul>
+            </article>
+
+            <article class="penalty-card">
+              <div class="penalty-card-top"><h4>Ineligible Receiver (Inel)</h4><span>Incomplete</span></div>
+              <p>Called when a wr/te steps out of bounds or on the white border before the ball is thrown.</p>
+              <ul class="rulebook-dash-list">
+                <li>The play is ruled incomplete — line it back to the previous play at the same first-down line. Do not reset the down to the play before; they should have lost a down.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="rulebook-long-section">
+          <div class="rulebook-long-heading"><h3>Special Teams</h3><div></div></div>
+          <p>No fake field goals or punts are allowed.</p>
+          <h4 class="rulebook-subhead">Onsides</h4>
+          <ul class="rulebook-dash-list">
+            <li>Must be under <strong>3 minutes</strong> in the 4th quarter.</li>
+            <li>Teams <strong>cannot go for an onside kick in a tie game.</strong></li>
+            <li>Teams are allowed to go ineligible.</li>
+            <li>Teams are allowed to block anyone.</li>
+            <li>Admins may <strong>not</strong> teleport a player to gain an advantage — this results in an FFL and a suspension if it causes a win.</li>
+          </ul>
+        </section>
+
+        <section class="rulebook-long-section">
+          <div class="rulebook-long-heading"><h3>Auto Punts</h3><div></div></div>
+
+          <p>
+            You must punt if the LOS is within your own endzone to the 50 and it is
+            <strong>4th &amp; 8 or longer</strong>. Not applicable under 2 minutes in the
+            2nd or 4th quarter.
+          </p>
+
+          <ul class="rulebook-dash-list">
+            <li>
+              <strong>Example:</strong> you're at your own 20, 4th &amp; 15 in the 1st quarter —
+              this is a force. If it were 1:40 left in the 2nd quarter, it would not be forced.
+            </li>
+            <li>
+              At the opposing 45 with auto FG/punt rules in effect, you may choose between
+              a 62-yard field goal or a punt.
+            </li>
+          </ul>
+
+          <figure class="auto-punt-rule-figure">
+            <img
+              src="assets/rulebook/auto-punt-field.png"
+              alt="Auto punt field guide showing field goal and punt zones"
+            >
+          </figure>
+        </section>
+
+        <section class="rulebook-long-section">
+          <div class="rulebook-long-heading"><h3>Fumbles</h3><div></div></div>
+          <p>Only specific players are able to fumble:</p>
+          <ul class="rulebook-dash-list">
+            <li>The <strong>quarterback</strong> can fumble at all times.</li>
+            <li><strong>Punt / kick returners</strong> can fumble at all times.</li>
+            <li><strong>Onside returners</strong> can fumble at all times.</li>
+            <li>A <strong>wide receiver</strong> can fumble if they catch the ball behind the line of scrimmage.</li>
+            <li>A <strong>defensive back</strong> can fumble once they pass the line of scrimmage (the offense's side).</li>
+          </ul>
+        </section>
+
+
+        <section class="rulebook-long-section">
+          <div class="rulebook-long-heading"><h3>Milking</h3><div></div></div>
+          <ul class="rulebook-dash-list">
+            <li>Quarterbacks must hike before the play clock hits <strong>10 seconds</strong>, unless there is 1 minute left in the 2nd or 4th quarter.</li>
+            <li>Under 1 minute in the 2nd or 4th quarter, if the defense is trailing: if the QB steps back <strong>30+ yards</strong>, the referee must stop the clock.</li>
+            <li>Under 1 minute in the 2nd or 4th quarter, if the defense is trailing: if the offense is tackled or sacked behind the los, the clock will stop.</li>
+          </ul>
+        </section>
+
+        <section class="rulebook-long-section">
+          <div class="rulebook-long-heading"><h3>QBH Glitch</h3><div></div></div>
+          <p>If the game shows a <strong>fumble</strong> on-screen after the quarterback is hit by a defensive end, but something else actually occurs (such as a sack or a throw), the play stands as what the game ruled it — completion, interception, or sack.</p>
+        </section>
+
+        <section class="rulebook-long-section">
+          <div class="rulebook-long-heading"><h3>Overtime</h3><div></div></div>
+          <h4 class="rulebook-subhead">Format</h4>
+          <ul class="rulebook-dash-list">
+            <li>A coin toss at the beginning of the overtime period determines who starts each period.</li>
+            <li>If a team kicks off, they get the <strong>ball second.</strong></li>
+            <li>If a team receives, they get the <strong>ball first.</strong></li>
+            <li>Each possession starts at the opposing team's 35-yard line.</li>
+            <li>Each possession goes until one team ends up with a lower score than the other.</li>
+          </ul>
+          <h4 class="rulebook-subhead">Scoring</h4>
+          <p>2-point conversions and PATs are all on the table.</p>
+          <ul class="rulebook-dash-list">
+            <li>If Team A scores 7 and Team B scores 8, the game is over.</li>
+            <li>If Team A scores 7 and Team B scores 6, the game is over.</li>
+            <li>If Team A scores 7 and Team B scores 7, the game goes to OT2.</li>
+            <li>Once the teams reach <strong>OT3</strong>, they must go for 2 after every touchdown.</li>
+          </ul>
+        </section>
+
+        <section class="rulebook-long-section">
+          <div class="rulebook-long-heading"><h3>Mercy Rule</h3><div></div></div>
+          <p>Once a team is winning by <strong>50 or more points</strong>, mercy applies and the referee must end the game instantly.</p>
+        </section>
+
+        <section class="rulebook-long-section">
+          <div class="rulebook-long-heading"><h3>Server Settings</h3><div></div></div>
+          <p>All official CFF games must use the following server settings:</p>
+          <ul class="rulebook-dash-list">
+            <li><strong>Fumbling</strong> set to 1</li>
+            <li><strong>Play Clock</strong> set to 20</li>
+            <li><strong>Quarter Length</strong> set to 4</li>
+            <li><strong>Pass Break Ups</strong> set to OFF</li>
+            <li><strong>Trucking</strong> set to OFF</li>
+            <li><strong>Hitstick</strong> set to OFF</li>
+            <li><strong>Hurdling</strong> set to OFF</li>
+          </ul>
+        </section>
+
+        <section class="rulebook-long-section">
+          <div class="rulebook-long-heading"><h3>Unsigned Players</h3><div></div></div>
+          <p>All players must be officially signed to their respective team before participating in an official CFF game. Any team that plays an unsigned player will receive an automatic <strong>Forfeit Loss (FFL)</strong> for that game.</p>
+        </section>
+
+        <section class="rulebook-long-section">
+          <div class="rulebook-long-heading"><h3>Operations</h3><div></div></div>
+          <h4 class="rulebook-subhead">Referees</h4>
+          <ul class="rulebook-dash-list">
+            <li>Must stay focused on the game the entire time.</li>
+            <li>Must have the correct settings on.</li>
+            <li>Must accurately call flags (may look back at the rulebook).</li>
+            <li>Must comply with league operations staff and challenges.</li>
+          </ul>
+
+          <h4 class="rulebook-subhead">Streamers</h4>
+          <ul class="rulebook-dash-list">
+            <li>Be present — change camera angles and commentate (commentary is optional).</li>
+            <li>Have VODs turned on.</li>
+            <li>Make sure the link to the stream is posted for league operations to review.</li>
+          </ul>
+
+          <h4 class="rulebook-subhead">Head Coaches / in-game admins</h4>
+          <ul class="rulebook-dash-list">
+            <li>You may <strong>not</strong> newplay at any time throughout the game.</li>
+            <li>You must listen to the referee and make things clear to them, such as challenges, no-reps, and substitutions.</li>
+            <li>If you question the referee's call, you may use an <strong>Ultimate Challenge</strong> with the correct format — otherwise it will not be considered.</li>
+            <li>Any admin abuse (this also applies to refs) may result in penalties (-5 Yards / loss of down) or suspension.</li>
+          </ul>
+        </section>
+
       </div>
     </section>
   </main>
