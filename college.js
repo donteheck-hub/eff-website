@@ -54,7 +54,7 @@
   const award = document.getElementById('cffAwardPosition');
   const awardList = document.querySelector('#cffAwardWatchList .home-dashboard-loading');
   award.addEventListener('change', () => {
-    awardList.textContent = award.value.toUpperCase() + ' leaderboard — Under Construction.';
+    awardList.textContent = (award.value === 'heisman' ? 'Heisman' : award.value.toUpperCase()) + ' leaderboard — Under Construction.';
   });
 
   document.getElementById('cffCurrentYear').textContent = new Date().getFullYear();

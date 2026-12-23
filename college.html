@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="college.css">
   <link rel="preload" as="image" href="assets/images/cff-season1-banner.webp">
   <script src="college.js" defer></script>
+  <script src="college-teams.js" defer></script>
 </head>
 <body class="college-league">
   <header class="topbar">
@@ -51,7 +52,7 @@
       <section class="hero">
         <img src="assets/logos/cff-logo.webp" alt="College Football Federation" class="hero-logo">
         <div class="season-badge">SEASON 1</div>
-        <h1 id="cff-home-title">COLLEGE FOOTBALL <span>SEASON 1</span></h1>
+        <h1 id="cff-home-title" class="cff-visually-hidden">College Football Federation — Season 1</h1>
         <p>A new league. A new season. The beginning of college football.</p>
         <div class="hero-actions">
           <a class="primary-button" href="#standings" data-go="standings">View Standings</a>
@@ -68,14 +69,14 @@
           <div class="home-award-watch-top">
             <h3 class="home-award-watch-title">AWARD WATCH</h3>
             <select id="cffAwardPosition" class="home-award-select" aria-label="Choose award race">
-              <option value="mvp">MVP — Most Valuable Player</option>
+              <option value="heisman">Heisman Trophy</option>
               <option value="opoty">OPOTY — Offensive Player of the Year</option>
               <option value="dpoty">DPOTY — Defensive Player of the Year</option>
               <option value="coty">COTY — Coach of the Year</option>
             </select>
           </div>
           <div id="cffAwardWatchList" class="home-award-list" role="status">
-            <div class="home-dashboard-loading">MVP leaderboard — Under Construction.</div>
+            <div class="home-dashboard-loading">Heisman leaderboard — Under Construction.</div>
           </div>
         </div>
       </section>
@@ -94,12 +95,9 @@
       <section class="content-section">
         <div class="section-heading">
           <div><span>CONFERENCES</span><h2>College Conferences</h2></div>
-          <p>Conference alignment and team information will appear here.</p>
+          <p>24 teams across the Atlantic and Pacific conferences.</p>
         </div>
-        <div class="cff-empty-panel">
-          <p>Under Construction</p>
-          <a class="secondary-button" href="#teams" data-go="teams">View Teams</a>
-        </div>
+        <div class="conference-grid" id="cffHomeConferences"></div>
       </section>
     </section>
 
@@ -107,17 +105,9 @@
       <div class="page-container">
         <div class="page-title">
           <span>CFF SEASON 1</span><h2 id="cff-standings-title">Standings</h2>
-          <p>College teams' records and standings.</p>
+          <p>College Season 1 standings. Records will appear when college game results are connected.</p>
         </div>
-        <section class="standings-card cff-table-card">
-          <div class="standings-header"><div><span>SEASON 1</span><h3>League Standings</h3></div></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Rank</th><th>Team</th><th>Rec</th><th>PF</th><th>PA</th><th>PD</th><th>Streak</th></tr></thead>
-              <tbody><tr><td colspan="7" class="status-cell">Under Construction</td></tr></tbody>
-            </table>
-          </div>
-        </section>
+        <div class="standings-grid" id="cffStandings"></div>
       </div>
     </section>
 
@@ -139,8 +129,8 @@
 
     <section class="page" id="teams" aria-labelledby="cff-teams-title" hidden>
       <div class="page-container">
-        <div class="page-title"><span>CFF SEASON 1</span><h2 id="cff-teams-title">Teams</h2><p>College franchises and rosters.</p></div>
-        <div class="cff-empty-panel"><p>Under Construction</p></div>
+        <div class="page-title"><span>CFF SEASON 1</span><h2 id="cff-teams-title">Teams</h2><p>24 college teams grouped into four divisions. Rosters and schedules will be added separately.</p></div>
+        <div id="cffTeams"></div>
       </div>
     </section>
 

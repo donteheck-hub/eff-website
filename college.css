@@ -262,3 +262,95 @@ body.college-league {
   .college-league .home-award-watch-title { font-size: 1.2rem; }
   .college-league .home-award-select { width: 100%; font-size: 12px; }
 }
+
+/* Season 1 artwork supplies the title visually; retain a heading for accessibility. */
+.college-league .cff-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.college-league .hero::before {
+  background:
+    linear-gradient(180deg, rgba(9, 5, 7, .40), rgba(15, 5, 8, .47) 50%, rgba(8, 6, 7, .78)),
+    url("assets/images/cff-season1-banner.webp") center center / cover no-repeat;
+}
+.college-league .hero p { text-shadow: 0 2px 8px #000; }
+
+/* College-only team and standings snapshot styling (no EFF blue/gold accents). */
+.college-league .cff-team-conference + .cff-team-conference { margin-top: 56px; }
+.college-league .cff-conference-label { color: var(--cff-accent-light); }
+.college-league .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.college-league .division-team-heading {
+  border-color: var(--border);
+  background: linear-gradient(90deg, rgba(224, 37, 45, .16), rgba(255, 255, 255, .02));
+}
+.college-league .division-team-heading span { color: var(--cff-accent-light); }
+.college-league .cff-team-card {
+  background: var(--cff-panel);
+  min-height: 210px;
+  padding: 20px 12px;
+}
+.college-league :is(.cff-team-logo, .cff-standing-logo, .cff-conference-logo) {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.college-league :is(.cff-team-logo, .cff-standing-logo, .cff-conference-logo) img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: 0;
+  display: block;
+}
+.college-league .cff-team-logo {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 14px;
+}
+.college-league .cff-standing-logo { width: 36px; height: 36px; margin-right: 0; }
+.college-league .cff-conference-logo { width: 48px; height: 48px; }
+.college-league .cff-logo-initials {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-weight: 900;
+  color: #ffb3b5;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #211416;
+}
+.college-league :is(.cff-team-logo, .cff-standing-logo, .cff-conference-logo) [hidden] { display: none !important; }
+.college-league .cff-conference-card { background: var(--cff-panel); padding: 28px 20px; }
+.college-league .cff-conference-card > p { line-height: 1.5; }
+.college-league .cff-conference-logos {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  justify-items: center;
+  margin: 22px auto;
+  max-width: 400px;
+}
+.college-league .cff-conference-card > a { display: inline-block; }
+.college-league .cff-table-card .division-standings-row td {
+  background: linear-gradient(90deg, rgba(224, 37, 45, .16), rgba(255, 255, 255, .02));
+}
+.college-league .cff-table-card .division-standings-heading { min-height: 48px; }
+.college-league #cffStandings { grid-template-columns: 1fr; }
+@media (max-width: 700px) {
+  .college-league .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .college-league .cff-team-card { min-height: 170px; padding: 14px 8px; }
+  .college-league .cff-team-card h4 { font-size: 14px; }
+  .college-league .cff-team-card .team-meta { font-size: 11px; }
+  .college-league .cff-team-logo { width: 74px; height: 74px; }
+  .college-league .cff-conference-logo { width: clamp(24px, 9vw, 44px); height: clamp(24px, 9vw, 44px); }
+  .college-league .cff-conference-logos { gap: 6px; }
+}
