@@ -557,6 +557,9 @@ body.college-league {
 /* College rulebook — Main League document layout, with the CFF palette. */
 .college-league .rulebook-page {
   background: var(--bg) !important;
+  /* The original College placeholder centers its parent: restore the
+     Main League's left-aligned document flow on the rulebook only. */
+  text-align: left;
 }
 .college-league .eff-rulebook-header > span,
 .college-league .penalty-card-top span,
